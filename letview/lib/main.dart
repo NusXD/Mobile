@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import 'foodMenu.dart';
 
@@ -39,13 +39,6 @@ class _MyHomePageState extends State<MyHomePage> {
     Foodmenu("ก๋วยเตี๋ยว", "60 บาท"),
     Foodmenu("ราดหน้า", "40 บาท"),
   ];
-  int number = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      number++;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,24 +47,23 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
       ),
+      body: ListView.builder(
+        itemCount: menu.length,
+        itemBuilder: (BuildContext context, int index) {
+          Foodmenu food = menu[index];
 
-      body: Center(
-        child: ListView.builder(
-          itemCount: 10,
-          itemBuilder: (BuildContext context, int index) {
-            Foodmenu food = menu[index];
-            return ListTile(
-              title: Text("เมนูที่ ${index + 1}"),
-              subtitle: Text(
-                food.name + "่ราคา" + food.price,
-                style: TextStyle(
-                  fontSize: 20,
-                  color: Color.fromRGBO(188, 181, 40, 1),
-                ),
+          return ListTile(
+            leading: CircleAvatar(child: Text("${index + 1}")),
+            title: Text("เมนูที่ ${index + 1}"),
+            subtitle: Text(
+              "${food.name} ราคา ${food.price}",
+              style: const TextStyle(
+                fontSize: 20,
+                color: Color.fromRGBO(188, 181, 40, 1),
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }
