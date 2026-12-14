@@ -59,6 +59,7 @@ class _MyHomePageState extends State<MyHomePage> {
         child: ListView.builder(
           itemCount: 10,
           itemBuilder: (BuildContext context, int index) {
+            Foodmenu food = menu[index];
             return ListTile(title: Text("เมนูที่ $index"));
           },
         ),
