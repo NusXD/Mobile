@@ -1,6 +1,6 @@
 class Foodmenu {
   String name;
-  String price;
+  int price;
 
   Foodmenu(this.name, this.price);
 }
