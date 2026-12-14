@@ -32,6 +32,13 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  List<Foodmenu> menu = [
+    Foodmenu("กะเพราไก่", "50 บาท"),
+    Foodmenu("กะเพราหมู", "70 บาท"),
+    Foodmenu("กะเพราเนื้อ", "60 บาท"),
+    Foodmenu("ก๋วยเตี๋ยว", "60 บาท"),
+    Foodmenu("ราดหน้า", "40 บาท"),
+  ];
   int number = 0;
 
   void _incrementCounter() {
@@ -56,52 +63,6 @@ class _MyHomePageState extends State<MyHomePage> {
           },
         ),
       ),
-
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
     );
-  }
-
-  List<Widget> getData(int countnumber) {
-    List<Widget> data = [];
-
-    data.add(
-      const Text(
-        'List กดปุ่ม จำนวนกี่ครั้งแล้ว',
-        textAlign: TextAlign.center,
-        style: TextStyle(color: Color.fromRGBO(103, 182, 185, 1), fontSize: 30),
-      ),
-    );
-
-    data.add(
-      Text(
-        '$countnumber',
-        textAlign: TextAlign.center,
-        style: const TextStyle(
-          color: Color.fromRGBO(123, 23, 123, 1),
-          fontSize: 60,
-        ),
-      ),
-    );
-
-    for (int i = 1; i <= countnumber; i++) {
-      var menu = ListTile(
-        title: Text(
-          "เมนูที่ $i",
-          style: const TextStyle(
-            fontSize: 20,
-            color: Color.fromRGBO(122, 24, 52, 1),
-          ),
-        ),
-        subtitle: Text("รายละเอียดของเมนูที่ $i คือ "),
-      );
-
-      data.add(menu);
-    }
-
-    return data;
   }
 }
