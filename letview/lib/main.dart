@@ -60,7 +60,16 @@ class _MyHomePageState extends State<MyHomePage> {
           itemCount: 10,
           itemBuilder: (BuildContext context, int index) {
             Foodmenu food = menu[index];
-            return ListTile(title: Text("เมนูที่ $index"));
+            return ListTile(
+              title: Text("เมนูที่ ${index + 1}"),
+              subtitle: Text(
+                food.name + "่ราคา" + food.price,
+                style: TextStyle(
+                  fontSize: 20,
+                  color: Color.fromRGBO(188, 181, 40, 1),
+                ),
+              ),
+            );
           },
         ),
       ),
